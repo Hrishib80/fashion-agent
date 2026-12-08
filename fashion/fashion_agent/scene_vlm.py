@@ -1,0 +1,1 @@
+SCENE_PROMPT='''Analyze only environmental visual context for clothing recommendations. Do not identify people or infer identity, race, ethnicity, religion, health, orientation, or other sensitive traits. Return JSON only with environment, venue, lighting, weather_visual_cues, dominant_colors, style_context, confidence.'''

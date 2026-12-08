@@ -1,0 +1,23 @@
+from __future__ import annotations
+import json, time
+from .router import FashionRouter
+from .state import OccasionState, PersonState, RecommendationState, SceneState
+
+class RecommendationEngine:
+    def __init__(self, ttl: float = 5): self.ttl, self.cached = ttl, {}
+    def generate(self, scene: SceneState, occasion: OccasionState, person: PersonState | None, force: bool=False) -> RecommendationState:
+        clothes = person.clothing_context if person and person.clothing_context else {}
+        cache_key = person.track_id if person else None
+        cached = self.cached.get(cache_key)
+        sig = json.dumps([cache_key,occasion.__dict__,scene.environment,scene.venue,scene.lighting,scene.weather_visual_cues,scene.dominant_colors,clothes],sort_keys=True,default=str)
+        if not force and cached and sig == cached.signature and time.time()-cached.timestamp < self.ttl: return cached
+        routes = FashionRouter().route(scene,occasion,person)
+        palette = clothes.get("dominant_colors") or scene.dominant_colors or ["navy","charcoal","white"]
+        if occasion.formality == "formal": items = "a tailored navy or charcoal suit, a crisp light shirt, and polished leather shoes"
+        elif occasion.formality in {"business","business-casual"}: items = "tailored trousers, a structured light shirt, a navy blazer, and clean loafers"
+        elif occasion.occasion == "gym": items = "breathable coordinated activewear and supportive trainers"
+        else: items = "well-fitted neutral trousers, a coordinated knit or shirt, and clean minimal shoes"
+        context = occasion.description or occasion.occasion.replace("-"," ")
+        current = clothes.get("current_style","not yet analyzed")
+        text = f"For {context}: wear {items}. Keep the palette around {', '.join(palette[:4])}. Current visible style: {current}."
+        self.cached = RecommendationState(text,routes,time.time(),sig); return self.cached

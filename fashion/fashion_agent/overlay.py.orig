@@ -1,0 +1,9 @@
+def insight_objects(people,selected_id):
+    out=[]
+    for p in people.values():
+        x1,y1,x2,y2=p.bbox; selected=p.track_id==selected_id
+        current=(p.clothing_context or {}).get('upper_body','')
+        out.append({'id':f'person_{p.track_id}','label':f'{"SELECTED " if selected else ""}person_{p.track_id} {p.confidence:.2f} {current}'.strip(),'confidence':p.confidence,'bbox':[x1,y1,x2-x1,y2-y1]})
+        if p.face_bbox:
+            fx1,fy1,fx2,fy2=p.face_bbox;out.append({'id':f'face_{p.track_id}','label':'face','confidence':p.face_context.confidence if p.face_context else 0.,'bbox':[fx1,fy1,fx2-fx1,fy2-fy1]})
+    return out

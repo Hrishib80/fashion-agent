@@ -1,0 +1,18 @@
+from fashion_agent.recommendation import RecommendationEngine
+from fashion_agent.main import as_string_list
+from fashion_agent.state import OccasionState,PersonState,SceneState
+
+def test_recommendation_cache_and_occasion():
+    e=RecommendationEngine(20);p=PersonState(2,(0,0,20,40),.8,0,clothing_context={'dominant_colors':['blue'],'current_style':'casual'})
+    a=e.generate(SceneState(),OccasionState('interview','business'),p);b=e.generate(SceneState(),OccasionState('interview','business'),p)
+    assert a is b and 'tailored trousers' in a.text
+
+def test_recommendations_are_cached_per_person():
+    e=RecommendationEngine(20)
+    first=PersonState(1,(0,0,20,40),.8,0,clothing_context={'dominant_colors':['blue']})
+    second=PersonState(2,(0,0,20,40),.8,0,clothing_context={'dominant_colors':['blue']})
+    assert e.generate(SceneState(),OccasionState(),first) is not e.generate(SceneState(),OccasionState(),second)
+
+def test_vlm_string_lists_are_normalized():
+    assert as_string_list('navy, white') == ['navy','white']
+    assert as_string_list(['navy','white']) == ['navy','white']

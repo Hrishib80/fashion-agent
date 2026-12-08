@@ -1,0 +1,4 @@
+config/speechmatics.key
+__pycache__/
+.pytest_cache/
+runtime_frames/

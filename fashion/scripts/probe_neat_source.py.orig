@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+from dataclasses import replace
+from pathlib import Path
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT))
+from fashion_agent import detector
+
+
+def main() -> int:
+    cfg = replace(
+        detector.load_app_config(Path("config/app.yaml")),
+        source_url="rtsp://192.168.1.10:8555/camera",
+        source_type="rtsp",
+        source_codec="h264",
+        source_fps=30,
+    )
+    detector.load_runtime_dependencies()
+    print("neat_decoded_frame=", detector.probe_decoded_source(cfg, 30), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

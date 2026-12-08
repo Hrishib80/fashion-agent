@@ -1,0 +1,42 @@
+model:
+  path: models/yolo26m-det-bf16-mla_tess-b1.tar.gz
+  labels: config/coco_label.txt
+source:
+  type: rtsp
+  codec: h264
+  url: rtsp://192.168.1.10:8555/camera
+  tcp: true
+  latency_ms: 80
+  fps: 30
+  ssl_strict: true
+inference:
+  frames: 0
+  min_score: 0.52
+  nms_iou: 0.60
+  max_detections: 100
+runtime:
+  profile: true
+  profile_interval: 100
+output:
+  save_dir: runtime_frames
+  save_every: 0
+  insight:
+    host: 192.168.1.10
+    video_port: 9000
+    metadata_port: 9100
+models:
+  detector: models/yolo26m-det-bf16-mla_tess-b1.tar.gz
+  face: models/retinaface_mobilenet25_mod_0_mpk.tar.gz
+  labels: config/coco_label.txt
+vlm:
+  url: http://127.0.0.1:9998
+  model: Qwen3-VL-2B-Instruct-GPTQ-a16w4
+genai_server:
+  host: 127.0.0.1
+  port: 9998
+  model:
+    name: Qwen3-VL-2B-Instruct-GPTQ-a16w4
+    path: /media/nvme/llima/models/Qwen3-VL-2B-Instruct-GPTQ-a16w4
+speechmatics:
+  voice: megan
+  timeout_seconds: 8

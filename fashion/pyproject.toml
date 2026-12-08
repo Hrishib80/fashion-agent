@@ -1,0 +1,10 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "fashion-agent-neat"
+version = "0.2.0"
+requires-python = ">=3.10"
+dependencies = ["fastapi", "numpy", "opencv-python-headless", "PyYAML", "uvicorn"]
+[tool.pytest.ini_options]
+pythonpath = ["."]

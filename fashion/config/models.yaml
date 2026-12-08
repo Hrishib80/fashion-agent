@@ -1,0 +1,14 @@
+detector:
+  name: yolo26m-det-bf16-mla_tess-b1
+  path: models/yolo26m-det-bf16-mla_tess-b1.tar.gz
+  accelerator: Modalix MLA
+  note: YOLOv8n was not installed; this is the supported detector in the current Neat example.
+face:
+  name: retinaface_mobilenet25
+  path: models/retinaface_mobilenet25_mod_0_mpk.tar.gz
+  accelerator: Modalix MLA
+  landmarks: five-point
+vlm:
+  name: Qwen3-VL-2B-Instruct-GPTQ-a16w4
+  path: /media/nvme/llima/models/Qwen3-VL-2B-Instruct-GPTQ-a16w4
+  accelerator: Modalix
