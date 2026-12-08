@@ -1,16 +1,11 @@
-# Github Url
-https://github.com/jvenkat
-https://github.com/vamsy-kartikeya
 
+# Live Fashion Styling Agent 
 
-
-# SiMa.ai Live Fashion Styling Agent v2
-
-This v2 adds Speechmatics voice input/output and an outfit chat while keeping the
+This adds Speechmatics voice input/output and an outfit chat while keeping the
 camera, Modalix MLA detection, tracking, VLM, and Neat Insight stream independent.
 The preserved v1 snapshot is `/workspace/fashion-agent-neat-v1-backup-20260916`.
 
-## v2 setup and run
+## setup and run
 
 Create a Speechmatics API key in the portal, then place only the key in the
 git-ignored file below. Do not add it to YAML or source control.
@@ -29,7 +24,7 @@ cd /workspace/fashion-agent-neat-v2
 devkit-run fashion_agent/genai_server.py --config config/app.yaml
 ```
 
-Start v2 in terminal 2. Use the working RTSP camera address from v1:
+Start in terminal 2. Use the working RTSP camera address from v1:
 
 ```bash
 cd /workspace/fashion-agent-neat-v2
